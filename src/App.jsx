@@ -1,10 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AddTodoForm from "./components/AddTodoForm";
 import TodoList from "./components/TodoList";
 import FilterBar from "./components/FilterBar";
 import "./App.css";
+
 function App() {
-  const [todos, setTodos] = useState([]);
+  
+  const [todos, setTodos] = useState(() => {
+    const saved = localStorage.getItem("todos");
+    return saved ? JSON.parse(saved) : [];
+  });
   const [inputText, setInputText] = useState("");
   const [filter, setFilter] = useState("all");
 
@@ -36,6 +41,10 @@ function App() {
   });
 
   const activeCount = todos.filter((todo) => !todo.completed).length;
+
+  useEffect(() => {
+    localStorage.setItem("todos", JSON.stringify(todos));
+  }, [todos]);
 
   return (
     <div className="app">
