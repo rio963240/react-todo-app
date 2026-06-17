@@ -4,6 +4,7 @@ import FilterBar from "./components/FilterBar";
 import "./App.css";
 import useTodo from "./hooks/useTodo";
 
+//カスタムフックに切り分け
 function App() {
   const {
     inputText,
