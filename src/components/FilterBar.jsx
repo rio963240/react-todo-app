@@ -1,3 +1,5 @@
+import styles from "./TodoItem.module.css";
+import "../App.css";
 const FILTERS = [
   { value: "all", label: "すべて" },
   { value: "active", label: "未完了" },
@@ -11,7 +13,7 @@ function FilterBar({ currentFilter, onFilterChange, activeCount }) {
         <button
           key={value}
           onClick={() => onFilterChange(value)}
-          className={currentFilter === value ? "filter-btn active" : "filter-btn"}
+          className={currentFilter === value ? styles.active: styles.filterBtn}
         >
           {label}
         </button>

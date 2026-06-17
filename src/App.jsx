@@ -2,7 +2,7 @@ import { useState } from "react";
 import AddTodoForm from "./components/AddTodoForm";
 import TodoList from "./components/TodoList";
 import FilterBar from "./components/FilterBar";
-
+import "./App.css";
 function App() {
   const [todos, setTodos] = useState([]);
   const [inputText, setInputText] = useState("");
@@ -47,7 +47,7 @@ function App() {
       />
       <FilterBar
         currentFilter={filter}
-        onFilterChange={setFilter} 
+        onFilterChange={setFilter}
         activeCount={activeCount}
       />
       <TodoList
